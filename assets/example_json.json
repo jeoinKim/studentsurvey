@@ -1,0 +1,69 @@
+{
+  "id": "202210",
+  "type": "navigable",
+  "rules": [
+
+  ],
+  "steps": [
+    {
+      "stepIdentifier": {
+        "id": "1"
+      },
+      "type": "intro",
+      "title": "이번 달을 되돌아보며, 다음 문장을 완성해보세요",
+      "text": "이름을 정확히 입력해주세요",
+      "buttonText": "시작!"
+    },
+    {
+      "stepIdentifier": {
+        "id": "2"
+      },
+      "type": "question",
+      "title": "8월 한 달 동안 나의 학교생활 스스로 돌아보기(이유쓰기)",
+      "text": "공부를 열심히 하였나요?\n",
+      "answerFormat": {
+        "type": "text",
+        "maxLines": 100,
+        "validationRegEx": "^(?!\\s*\\$).+",
+        "hint": "수업 시간 바른 자세로 집중해서 공부하고, 스스로 숙제를 잘했습니다."
+      }
+    },
+    {
+      "stepIdentifier": {
+        "id": "3"
+      },
+      "type": "question",
+      "title": "8월 한 달 동안 나의 학교생활 스스로 돌아보기(이유쓰기)",
+      "text": "학교에서 하는 활동에 적극적으로 참여했나요?\n",
+      "answerFormat": {
+        "type": "text",
+        "maxLines": 100,
+        "validationRegEx": "^(?!\\s*\\$).+",
+        "hint": "작품활동, 배움공책 및 과제 제출, 모듬활동 등."
+      }
+    },
+    {
+      "stepIdentifier": {
+        "id": "4"
+      },
+      "type": "question",
+      "title": "마지막으로 이름을 입력하세요",
+      "text": "이름을 정확하게 입력해주세요",
+      "answerFormat": {
+        "type": "text",
+        "maxLines": 5,
+        "validationRegEx": "^(?!\\s*\\$).+",
+        "hint": "신현영"
+      }
+    },
+    {
+      "stepIdentifier": {
+        "id": "5"
+      },
+      "type": "completion",
+      "title": "8월 한 달 동안 수고했어요!",
+      "text": "완료버튼 눌러주세요\n",
+      "buttonText": "완료!"
+    }
+  ]
+}
