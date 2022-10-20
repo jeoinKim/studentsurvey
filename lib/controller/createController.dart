@@ -1,13 +1,15 @@
+import 'dart:convert';
+
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
 import '../model/quizModel.dart';
+import '../model/QuestionModel.dart';
 
 class CreateController extends GetxController {
   static CreateController get to => Get.find();
   Rx<List<QuizModel>> quizList = Rx<List<QuizModel>>([]);
 
-  TextEditingController numTextEditingController = TextEditingController();
   TextEditingController questionTitleTextEditingController = TextEditingController();
   TextEditingController questionSubTextEditingController = TextEditingController();
   TextEditingController questionHintTextEditingController = TextEditingController();
@@ -28,11 +30,10 @@ class CreateController extends GetxController {
     super.onClose();
   }
 
-  addQuiz(String num, String questionTitle, String questionSub, String questionHint) {
-    quizModel = QuizModel(num: num, questionTitle: questionTitle, questionSub: questionSub, questionHint: questionHint);
+  addQuiz(String questionTitle, String questionSub, String questionHint) {
+    quizModel = QuizModel(questionTitle: questionTitle, questionSub: questionSub, questionHint: questionHint);
     quizList.value.add(quizModel);
     itemCount.value = quizList.value.length;
-    //numTextEditingController.clear();
     //questionTitleTextEditingController.clear();
     questionSubTextEditingController.clear();
     questionHintTextEditingController.clear();
@@ -43,7 +44,29 @@ class CreateController extends GetxController {
     itemCount.value = quizList.value.length;
   }
 
+  submit(){
+    List<Steps> steps = [];
+    List<Rules> rules = [];
+    int quizNum = 2;
+    Steps intro = Steps(stepIdentifier: StepIdentifier(id: '1'),type: 'intro', title: '이번 달을 되돌아보며, 다음 문장을 완성해보세요.', text: '이름을 정확히 입력해 주세요!', buttonText: '시작!');
+    steps.add(intro);
+    quizList.value.forEach((item) =>
+      steps.add(Steps(
+        type: "question",
+        stepIdentifier: StepIdentifier(id: (quizNum++).toString()),
+        title: item.questionTitle,
+        text: item.questionSub,
+        buttonText: null,
+        answerFormat: AnswerFormat(type: "text", maxLines: 100, validationRegEx: "^(?!\\s*\\\$).+", hint: item.questionHint)
+      ))
+    );
+    Steps outro = Steps(stepIdentifier: StepIdentifier(id: quizNum.toString()),type: 'completion', title: '한 달 동안 수고했어요!.', text: '완료버튼 눌러주세요!', buttonText: '완료!');
+    steps.add(outro);
 
+    QuestionModel qm = QuestionModel(id: "123",type: "navigable", rules: rules, steps: steps);
+    String as = jsonEncode(qm.toJson());
+    print(as);
+  }
   void test() {
     print('tesertestsetse');
   }

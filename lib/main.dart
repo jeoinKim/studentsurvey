@@ -4,11 +4,18 @@ import 'package:studentsurvey/view/admin.dart';
 import 'package:studentsurvey/view/createQuestion.dart';
 import 'package:studentsurvey/view/surveyView.dart';
 import 'package:studentsurvey/view/completeView.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
 import 'controller/createController.dart';
 
 
-void main() {
+void main() async{
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(const MyApp());
 }
 

@@ -34,20 +34,6 @@ class CreateQuestion extends StatelessWidget {
                           padding: const EdgeInsets.all(16.0),
                           child: Column(
                             children: [
-                              TextField(
-                                controller: Get.find<CreateController>()
-                                    .numTextEditingController,
-                                decoration: const InputDecoration(
-                                  hintText: "1, 2, 3...",
-                                  labelText: "질문번호를 입력하세요",
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(8),
-                                    ),
-                                  ),
-                                  isDense: true,
-                                ),
-                              ),
                               const SizedBox(
                                 height: 10,
                               ),
@@ -106,9 +92,6 @@ class CreateQuestion extends StatelessWidget {
                               ElevatedButton(
                                 onPressed: () {
                                   Get.find<CreateController>().addQuiz(
-                                      Get.find<CreateController>()
-                                          .numTextEditingController
-                                          .text,
                                       Get.find<CreateController>()
                                           .questionTitleTextEditingController
                                           .text,

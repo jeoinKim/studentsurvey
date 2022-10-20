@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:studentsurvey/model/QuestionModel.dart';
 import 'package:survey_kit/survey_kit.dart';
 import 'package:get/get.dart';
 
@@ -31,7 +32,8 @@ class _SurveyViewState extends State<SurveyView> {
                 return SurveyKit(
                    onResult: (SurveyResult result) {
                     print(result.finishReason);
-                    print(result.toJson());
+                    String jsonString = jsonEncode(result.toJson());
+                    //print(jsonString);
 
                     Get.toNamed('/complete');
                   },
@@ -155,6 +157,10 @@ class _SurveyViewState extends State<SurveyView> {
     final taskJson = await rootBundle.loadString('example_json.json');
     final taskMap = json.decode(taskJson);
 
+    QuestionModel q = QuestionModel.fromJson(taskMap);
+    String as = jsonEncode(q.toJson());
+    print(q.toJson());
+    print(jsonEncode(q.toJson()));
     return Task.fromJson(taskMap);
   }
 }
