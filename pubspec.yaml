@@ -39,7 +39,8 @@ dependencies:
   survey_kit:
         path: ../packages/survey_kit-main/
   get:
-  firebase_core: ^2.0.0
+  firebase_core:
+  cloud_firestore:
 dev_dependencies:
   flutter_test:
     sdk: flutter

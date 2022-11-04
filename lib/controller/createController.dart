@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../model/quizModel.dart';
 import '../model/QuestionModel.dart';
@@ -13,6 +14,9 @@ class CreateController extends GetxController {
   TextEditingController questionTitleTextEditingController = TextEditingController();
   TextEditingController questionSubTextEditingController = TextEditingController();
   TextEditingController questionHintTextEditingController = TextEditingController();
+
+  //CollectionReference<Map<String, dynamic>> product = FirebaseFirestore.instance.collection('question').doc('2201').collection('student');
+  CollectionReference<Map<String, dynamic>> product = FirebaseFirestore.instance.collection('question');
 
   late QuizModel quizModel;
   var itemCount = 0.obs;
@@ -44,7 +48,7 @@ class CreateController extends GetxController {
     itemCount.value = quizList.value.length;
   }
 
-  submit(){
+  submit() async {
     List<Steps> steps = [];
     List<Rules> rules = [];
     int quizNum = 2;
@@ -65,7 +69,17 @@ class CreateController extends GetxController {
 
     QuestionModel qm = QuestionModel(id: "123",type: "navigable", rules: rules, steps: steps);
     String as = jsonEncode(qm.toJson());
-    print(as);
+    print(qm.toJson());
+    await product.doc('2210').set(qm.toJson());
+    // //읽어오기
+    await product.get().then(
+          (res) => res.docs.forEach((element) {
+            print(jsonEncode(element.data()));
+          }),
+      onError: (e) => print("Error completing: $e"),
+    );
+
+    Get.back();
   }
   void test() {
     print('tesertestsetse');

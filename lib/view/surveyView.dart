@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:studentsurvey/model/QuestionModel.dart';
 import 'package:survey_kit/survey_kit.dart';
 import 'package:get/get.dart';
+import 'package:studentsurvey/controller/surveyViewController.dart';
 
 class SurveyView extends StatefulWidget {
   const SurveyView({Key? key}) : super(key: key);
@@ -23,7 +24,7 @@ class _SurveyViewState extends State<SurveyView> {
         child: Align(
           alignment: Alignment.center,
           child: FutureBuilder<Task>(
-            future: getJsonTask(),
+            future: Get.find<SurveyViewController>().getJsonTask(),
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.done &&
                   snapshot.hasData &&
@@ -153,14 +154,5 @@ class _SurveyViewState extends State<SurveyView> {
     );
   }
 
-  Future<Task> getJsonTask() async {
-    final taskJson = await rootBundle.loadString('example_json.json');
-    final taskMap = json.decode(taskJson);
 
-    QuestionModel q = QuestionModel.fromJson(taskMap);
-    String as = jsonEncode(q.toJson());
-    print(q.toJson());
-    print(jsonEncode(q.toJson()));
-    return Task.fromJson(taskMap);
-  }
 }

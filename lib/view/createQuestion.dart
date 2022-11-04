@@ -131,11 +131,7 @@ class CreateQuestion extends StatelessWidget {
                                   Get.find<CreateController>().itemCount.value,
                               itemBuilder: ((context, index) {
                                 return ListTile(
-                                  title: Text(Get.find<CreateController>()
-                                          .quizList
-                                          .value[index]
-                                          .num! +
-                                      ". " +
+                                  title: Text((index+1).toString() + '. '+
                                       Get.find<CreateController>()
                                           .quizList
                                           .value[index]

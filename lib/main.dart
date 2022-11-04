@@ -6,9 +6,8 @@ import 'package:studentsurvey/view/surveyView.dart';
 import 'package:studentsurvey/view/completeView.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
-
 import 'controller/createController.dart';
-
+import 'controller/surveyViewController.dart';
 
 void main() async{
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,7 +26,9 @@ class MyApp extends StatelessWidget {
     return GetMaterialApp(
       initialRoute: "/",
       getPages: [
-        GetPage(name: "/", page: () => SurveyView()),
+        GetPage(name: "/", page: () => SurveyView(), binding: BindingsBuilder((){
+          Get.put(SurveyViewController());
+        })),
         GetPage(name: "/admin", page: () => AdminView()),
         GetPage(name: "/complete", page: () => CompleteView()),
         GetPage(
