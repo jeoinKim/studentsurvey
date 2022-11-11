@@ -170,7 +170,9 @@ class AnswerFormat {
     map['hint'] = _hint;
     return map;
   }
-
+  getHint(){
+    return _hint;
+  }
 }
 
 /// id : "1"

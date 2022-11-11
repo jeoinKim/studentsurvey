@@ -31,84 +31,137 @@ class CreateQuestion extends StatelessWidget {
                           color: Colors.grey[200],
                         ),
                         child: Padding(
-                          padding: const EdgeInsets.all(16.0),
+                          padding: const EdgeInsets.fromLTRB(10,0,0,0),
                           child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const SizedBox(
-                                height: 10,
-                              ),
-                              TextField(
-                                controller: Get
-                                    .find<CreateController>()
-                                    .questionTitleTextEditingController,
-                                decoration: const InputDecoration(
-                                  hintText: "8월 한 달 동안 나의 학교생활 스스로 돌아보기(이유쓰기)",
-                                  labelText: "아래에 메인질문을 입력해주세요.",
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(8),
+                              Padding(
+                                padding: EdgeInsets.all(20),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: const [
+                                    Text(
+                                        '설문 작성 페이지',
+                                      style: TextStyle(
+                                          fontSize: 40,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.grey,
+                                      ),
                                     ),
-                                  ),
-                                  isDense: true,
+                                    SizedBox(
+                                      height: 5,
+                                    ),
+                                    Text(' 1. 첫번째 칸은 큰 제목입니다.',
+                                      style: TextStyle(
+                                        fontSize: 25,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.grey,
+                                      ),
+                                    ),
+                                    Text('  ex) 8월 한 달 동안 나의 학교생활 스스로 돌아보기 (이유 쓰기)'),
+                                    Text(' 2. 두번째 칸은 작은 제목입니다.',
+                                      style: TextStyle(
+                                        fontSize: 25,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.grey,
+                                      ),),
+                                    Text('  ex) 공부를 열심히 했습니다. '),
+                                    Text(' 3. 세번째 칸은 답에 대한 예상 답안 입니다.',
+                                      style: TextStyle(
+                                        fontSize: 25,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.grey,
+                                      ),),
+                                    Text('  ex) (수업 시간 바른 자세로 집중해서 공부하고, 스스로 숙제를 잘했습니다.)')
+                                  ],
                                 ),
                               ),
                               const SizedBox(
-                                height: 10,
+                                height: 40,
                               ),
-                              TextField(
-                                controller: Get
-                                    .find<CreateController>()
-                                    .questionSubTextEditingController,
-                                decoration: const InputDecoration(
-                                  hintText: "공부를 열심히 하였나요?",
-                                  labelText: "아래에 서브제목을 입력해주세요.",
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(8),
+                              Column(
+                                children: [
+                                  TextField(
+                                    controller: Get.find<CreateController>()
+                                        .questionTitleTextEditingController,
+                                    decoration: const InputDecoration(
+                                      hintText: "8월 한 달 동안 나의 학교생활 스스로 돌아보기(이유쓰기)",
+                                      labelText: "여기에 메인질문을 입력해주세요.",
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.all(
+                                          Radius.circular(8),
+                                        ),
+                                      ),
+                                      isDense: true,
                                     ),
                                   ),
-                                  isDense: true,
-                                ),
-                              ),
-                              const SizedBox(
-                                height: 10,
-                              ),
-                              TextField(
-                                controller: Get
-                                    .find<CreateController>()
-                                    .questionHintTextEditingController,
-                                decoration: const InputDecoration(
-                                  hintText:
-                                  "수업 시간 바른 자세로 집중해서 공부하고, 스스로 숙제를 잘했습니다.",
-                                  labelText: "아래에 예시를 입력해주세요.",
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(8),
+                                  const SizedBox(
+                                    height: 10,
+                                  ),
+                                  TextField(
+                                    controller: Get.find<CreateController>()
+                                        .questionSubTextEditingController,
+                                    decoration: const InputDecoration(
+                                      hintText: "공부를 열심히 하였나요?",
+                                      labelText: "여기에 서브제목을 입력해주세요.",
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.all(
+                                          Radius.circular(8),
+                                        ),
+                                      ),
+                                      isDense: true,
                                     ),
                                   ),
-                                  isDense: true,
-                                ),
+                                  const SizedBox(
+                                    height: 10,
+                                  ),
+                                  TextField(
+                                    controller: Get.find<CreateController>()
+                                        .questionHintTextEditingController,
+                                    decoration: const InputDecoration(
+                                      hintText:
+                                      "수업 시간 바른 자세로 집중해서 공부하고, 스스로 숙제를 잘했습니다.",
+                                      labelText: "여기에 예시를 입력해주세요.",
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.all(
+                                          Radius.circular(8),
+                                        ),
+                                      ),
+                                      isDense: true,
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    height: 10,
+                                  ),
+                                ],
                               ),
-                              const SizedBox(
-                                height: 10,
+                              SizedBox(
+                                height: 30,
                               ),
-                              ElevatedButton(
-                                onPressed: () {
-                                  Get.find<CreateController>().addQuiz(
-                                      Get
-                                          .find<CreateController>()
-                                          .questionTitleTextEditingController
-                                          .text,
-                                      Get
-                                          .find<CreateController>()
-                                          .questionSubTextEditingController
-                                          .text,
-                                      Get
-                                          .find<CreateController>()
-                                          .questionHintTextEditingController
-                                          .text);
-                                },
-                                child: Text('추가'),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  ElevatedButton(
+                                    onPressed: () {
+                                      Get.find<CreateController>().addQuiz(
+                                          Get.find<CreateController>()
+                                              .questionTitleTextEditingController
+                                              .text,
+                                          Get.find<CreateController>()
+                                              .questionSubTextEditingController
+                                              .text,
+                                          Get.find<CreateController>()
+                                              .questionHintTextEditingController
+                                              .text);
+                                    },
+                                    child: Text('추가',
+                                        style: TextStyle(
+                                          fontSize: 15,
+                                          color: Colors.white,
+                                        )
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),
@@ -132,30 +185,24 @@ class CreateQuestion extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                           color: Colors.grey[200],
                         ),
-                        child: Obx(() =>
-                            ListView.separated(
+                        child: Obx(() => ListView.separated(
                               itemCount:
-                              Get
-                                  .find<CreateController>()
-                                  .itemCount
-                                  .value,
+                                  Get.find<CreateController>().itemCount.value,
                               itemBuilder: ((context, index) {
                                 return ListTile(
-                                  title: Text((index + 1).toString() + '. ' +
-                                      Get
-                                          .find<CreateController>()
+                                  title: Text((index + 1).toString() +
+                                      '. ' +
+                                      Get.find<CreateController>()
                                           .quizList
                                           .value[index]
                                           .questionTitle!),
                                   subtitle: Text("Sub : " +
-                                      Get
-                                          .find<CreateController>()
+                                      Get.find<CreateController>()
                                           .quizList
                                           .value[index]
                                           .questionSub! +
                                       "\nHint : " +
-                                      Get
-                                          .find<CreateController>()
+                                      Get.find<CreateController>()
                                           .quizList
                                           .value[index]
                                           .questionHint!),
@@ -170,9 +217,8 @@ class CreateQuestion extends StatelessWidget {
                                     },
                                   ),
                                   onTap: () {
-                                    Get.find<CreateController>().showPopup(
-                                        context, index
-                                    );
+                                    Get.find<CreateController>()
+                                        .showPopup(context, index);
                                   },
                                 );
                               }),
