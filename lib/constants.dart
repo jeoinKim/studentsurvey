@@ -54,16 +54,13 @@ var myCreateAppBar = AppBar(
         children: [
           ElevatedButton(
             onPressed: () {
-
-              CreateController.to.test();
+              CreateController.to.questionLoad();
             },
             child: Text('불러오기'),
           ),
           SizedBox(width: 20,),
           ElevatedButton(
             onPressed: () {
-
-              CreateController.to.test();
             },
             child: Text('미리보기'),
           ),

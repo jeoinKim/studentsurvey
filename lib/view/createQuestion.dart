@@ -38,7 +38,8 @@ class CreateQuestion extends StatelessWidget {
                                 height: 10,
                               ),
                               TextField(
-                                controller: Get.find<CreateController>()
+                                controller: Get
+                                    .find<CreateController>()
                                     .questionTitleTextEditingController,
                                 decoration: const InputDecoration(
                                   hintText: "8월 한 달 동안 나의 학교생활 스스로 돌아보기(이유쓰기)",
@@ -55,7 +56,8 @@ class CreateQuestion extends StatelessWidget {
                                 height: 10,
                               ),
                               TextField(
-                                controller: Get.find<CreateController>()
+                                controller: Get
+                                    .find<CreateController>()
                                     .questionSubTextEditingController,
                                 decoration: const InputDecoration(
                                   hintText: "공부를 열심히 하였나요?",
@@ -72,11 +74,12 @@ class CreateQuestion extends StatelessWidget {
                                 height: 10,
                               ),
                               TextField(
-                                controller: Get.find<CreateController>()
+                                controller: Get
+                                    .find<CreateController>()
                                     .questionHintTextEditingController,
                                 decoration: const InputDecoration(
                                   hintText:
-                                      "수업 시간 바른 자세로 집중해서 공부하고, 스스로 숙제를 잘했습니다.",
+                                  "수업 시간 바른 자세로 집중해서 공부하고, 스스로 숙제를 잘했습니다.",
                                   labelText: "아래에 예시를 입력해주세요.",
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.all(
@@ -92,13 +95,16 @@ class CreateQuestion extends StatelessWidget {
                               ElevatedButton(
                                 onPressed: () {
                                   Get.find<CreateController>().addQuiz(
-                                      Get.find<CreateController>()
+                                      Get
+                                          .find<CreateController>()
                                           .questionTitleTextEditingController
                                           .text,
-                                      Get.find<CreateController>()
+                                      Get
+                                          .find<CreateController>()
                                           .questionSubTextEditingController
                                           .text,
-                                      Get.find<CreateController>()
+                                      Get
+                                          .find<CreateController>()
                                           .questionHintTextEditingController
                                           .text);
                                 },
@@ -126,23 +132,30 @@ class CreateQuestion extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                           color: Colors.grey[200],
                         ),
-                        child: Obx(() => ListView.separated(
+                        child: Obx(() =>
+                            ListView.separated(
                               itemCount:
-                                  Get.find<CreateController>().itemCount.value,
+                              Get
+                                  .find<CreateController>()
+                                  .itemCount
+                                  .value,
                               itemBuilder: ((context, index) {
                                 return ListTile(
-                                  title: Text((index+1).toString() + '. '+
-                                      Get.find<CreateController>()
+                                  title: Text((index + 1).toString() + '. ' +
+                                      Get
+                                          .find<CreateController>()
                                           .quizList
                                           .value[index]
                                           .questionTitle!),
                                   subtitle: Text("Sub : " +
-                                      Get.find<CreateController>()
+                                      Get
+                                          .find<CreateController>()
                                           .quizList
                                           .value[index]
                                           .questionSub! +
                                       "\nHint : " +
-                                      Get.find<CreateController>()
+                                      Get
+                                          .find<CreateController>()
                                           .quizList
                                           .value[index]
                                           .questionHint!),
@@ -156,6 +169,11 @@ class CreateQuestion extends StatelessWidget {
                                           .removeQuiz(index);
                                     },
                                   ),
+                                  onTap: () {
+                                    Get.find<CreateController>().showPopup(
+                                        context, index
+                                    );
+                                  },
                                 );
                               }),
                               separatorBuilder:
