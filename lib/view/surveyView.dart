@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:survey_kit/survey_kit.dart';
 import 'package:get/get.dart';
-import 'package:studentsurvey/controller/surveyViewController.dart';
+
+import '../controller/surveyViewController.dart';
 
 class SurveyView extends StatefulWidget {
   const SurveyView({Key? key}) : super(key: key);
@@ -55,27 +55,27 @@ class _SurveyViewState extends State<SurveyView> {
                     iconTheme: const IconThemeData(
                       color: Colors.cyan,
                     ),
-                    textSelectionTheme: TextSelectionThemeData(
+                    textSelectionTheme: const TextSelectionThemeData(
                       cursorColor: Colors.cyan,
                       selectionColor: Colors.cyan,
                       selectionHandleColor: Colors.cyan,
                     ),
-                    cupertinoOverrideTheme: CupertinoThemeData(
+                    cupertinoOverrideTheme: const CupertinoThemeData(
                       primaryColor: Colors.cyan,
                     ),
                     outlinedButtonTheme: OutlinedButtonThemeData(
                       style: ButtonStyle(
                         minimumSize: MaterialStateProperty.all(
-                          Size(150.0, 60.0),
+                          const Size(150.0, 60.0),
                         ),
                         side: MaterialStateProperty.resolveWith(
                           (Set<MaterialState> state) {
                             if (state.contains(MaterialState.disabled)) {
-                              return BorderSide(
+                              return const BorderSide(
                                 color: Colors.grey,
                               );
                             }
-                            return BorderSide(
+                            return const BorderSide(
                               color: Colors.cyan,
                             );
                           },
@@ -111,7 +111,7 @@ class _SurveyViewState extends State<SurveyView> {
                         ),
                       ),
                     ),
-                    textTheme: TextTheme(
+                    textTheme: const TextTheme(
                       headline2: TextStyle(
                         fontSize: 28.0,
                         color: Colors.black,
@@ -129,7 +129,7 @@ class _SurveyViewState extends State<SurveyView> {
                         color: Colors.black,
                       ),
                     ),
-                    inputDecorationTheme: InputDecorationTheme(
+                    inputDecorationTheme: const InputDecorationTheme(
                       labelStyle: TextStyle(
                         color: Colors.black,
                       ),
@@ -140,7 +140,7 @@ class _SurveyViewState extends State<SurveyView> {
                   ),
                 );
               }
-              return CircularProgressIndicator.adaptive();
+              return const CircularProgressIndicator.adaptive();
             },
           ),
         ),
