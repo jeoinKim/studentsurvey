@@ -23,7 +23,6 @@ class CreateController extends GetxController {
   //CollectionReference<Map<String, dynamic>> product = FirebaseFirestore.instance.collection('question').doc('2201').collection('student');
   CollectionReference<Map<String, dynamic>> product =
       FirebaseFirestore.instance.collection('question');
-
   late QuizModel quizModel;
   var itemCount = 0.obs;
 
@@ -45,16 +44,36 @@ class CreateController extends GetxController {
   }
 
   submit() async {
+    if(quizList.value.isEmpty){
+      Get.snackbar(
+        '제출 실패',
+        '작성된 설문이 없습니다.',
+        duration: Duration(seconds: 3),
+      );
+      return 0;
+    }
     List<Steps> steps = [];
     List<Rules> rules = [];
-    int quizNum = 2;
+    int quizNum = 1;
     Steps intro = Steps(
-        stepIdentifier: StepIdentifier(id: '1'),
+        stepIdentifier: StepIdentifier(id: (quizNum++).toString()),
         type: 'intro',
         title: '이번 달을 되돌아보며, 다음 문장을 완성해보세요.',
         text: '이름을 정확히 입력해 주세요!',
         buttonText: '시작!');
     steps.add(intro);
+    Steps nameWrite = Steps(
+        type: "question",
+        stepIdentifier: StepIdentifier(id: (quizNum++).toString()),
+        title: '누구인지 이름을 입력해주세요.',
+        text: '이름을 정확히 입력해 주세요!',
+        buttonText: null,
+        answerFormat: AnswerFormat(
+            type: "text",
+            maxLines: 100,
+            validationRegEx: "^(?!\\s*\\\$).+",
+            hint: '김OO'));
+    steps.add(nameWrite);
 
     quizList.value.forEach((item) => steps.add(Steps(
         type: "question",
@@ -78,19 +97,23 @@ class CreateController extends GetxController {
 
     QuestionModel qm =
         QuestionModel(id: "123", type: "navigable", rules: rules, steps: steps);
-    String as = jsonEncode(qm.toJson());
 
     await product.doc(getToday()).set(qm.toJson());
     // //읽어오기
-    await product.get().then(
-          (res) => res.docs.forEach((element) {
-            print(jsonEncode(element.data()));
-          }),
-          onError: (e) => print("Error completing: $e"),
-        );
+    // await product.get().then(
+    //       (res) => res.docs.forEach((element) {
+    //         print(jsonEncode(element.data()));
+    //       }),
+    //       onError: (e) => print("Error completing: $e"),
+    //     );
 
-    Get.back();
+    Get.snackbar(
+      '제출완료',
+      '제출 완료하였습니다.',
+      duration: Duration(seconds: 2),
+    );
   }
+
   String getToday() {
     DateTime now = DateTime.now();
     DateFormat formatter = DateFormat('yyMM');
@@ -109,35 +132,36 @@ class CreateController extends GetxController {
     await Get.defaultDialog(
       title: '번호를 선택하세요',
       content: Center(
-        child:CustomDropdownButton2(
-            hint: 'Select Item',
-            dropdownItems: items,
-            value: selectedValue,
-            onChanged: (value) async {
-              String temp = '';
+        child: CustomDropdownButton2(
+          hint: 'Select Item',
+          dropdownItems: items,
+          value: selectedValue,
+          onChanged: (value) async {
+            String temp = '';
 
-              await product.doc(value).get().then((doc) =>
-                temp = jsonEncode(doc.data())
-              );
-              QuestionModel q = QuestionModel.fromJson(json.decode(temp));
+            await product
+                .doc(value)
+                .get()
+                .then((doc) => temp = jsonEncode(doc.data()));
+            QuestionModel q = QuestionModel.fromJson(json.decode(temp));
 
-              quizList.value.clear();
+            quizList.value.clear();
 
-               q.steps?.forEach((element) {
-                 QuizModel loadQuiz = QuizModel(
-                     questionTitle: element.title,
-                     questionSub: element.text,
-                     questionHint: element.answerFormat?.getHint()
-                 );
-                 quizList.value.add(loadQuiz);
-               });
-               quizList.value.removeAt(0);
-               quizList.value.removeLast();
+            q.steps?.forEach((element) {
+              QuizModel loadQuiz = QuizModel(
+                  questionTitle: element.title,
+                  questionSub: element.text,
+                  questionHint: element.answerFormat?.getHint());
+              quizList.value.add(loadQuiz);
+            });
+            quizList.value.removeAt(0);
+            quizList.value.removeAt(0);
+            quizList.value.removeLast();
 
-              itemCount.value = quizList.value.length;
-              Get.back();
-            },
-          ),
+            itemCount.value = quizList.value.length;
+            Get.back();
+          },
+        ),
       ),
     );
   }

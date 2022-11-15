@@ -1,17 +1,35 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import '../constants.dart';
+import '../controller/adminStudentController.dart';
 
 class MyTile extends StatelessWidget {
-  const MyTile({Key? key}) : super(key: key);
+  MyTile({Key? key, this.content}) : super(key: key);
+  final String? content;
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Container(
-        child: Text('asdfasd'),
-        height: 78,
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8), color: Colors.grey[200]),
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        onTap: () {
+          Get.find<AdminStudentController>().nameClick(content!);
+        },
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(4, 0, 8, 4),
+          child: Container(
+            alignment: Alignment.center,
+            child: Text(
+              content!,
+              style: TextStyle(fontSize: 25, color: titleColor,
+              fontWeight: FontWeight.bold),
+            ),
+            height: 50,
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
+                color: yellowColor),
+          ),
+        ),
       ),
     );
   }

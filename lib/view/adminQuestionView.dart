@@ -3,8 +3,8 @@ import 'package:studentsurvey/util/my_box.dart';
 import 'package:studentsurvey/util/my_tile.dart';
 import '../constants.dart';
 
-class AdminView extends StatelessWidget {
-  const AdminView({Key? key}) : super(key: key);
+class AdminQuestionView extends StatelessWidget {
+  const AdminQuestionView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +34,7 @@ class AdminView extends StatelessWidget {
                         const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 12),
                         itemBuilder: (context, index) {
-                          return MyBox();
+                          return const MyBox();
                         },
                       ),
                     ),
@@ -45,7 +45,7 @@ class AdminView extends StatelessWidget {
                     child: ListView.builder(
                       itemCount: 20,
                       itemBuilder: (context, index) {
-                        return const MyTile();
+                        return MyTile();
                       },
                     ),
                   ),

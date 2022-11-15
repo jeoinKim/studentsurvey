@@ -31,7 +31,7 @@ class CreateQuestion extends StatelessWidget {
                           color: Colors.grey[200],
                         ),
                         child: Padding(
-                          padding: const EdgeInsets.fromLTRB(10,0,0,0),
+                          padding: const EdgeInsets.fromLTRB(10, 0, 0, 0),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -39,40 +39,71 @@ class CreateQuestion extends StatelessWidget {
                                 padding: EdgeInsets.all(20),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: const [
+                                  children: [
                                     Text(
-                                        '설문 작성 페이지',
+                                      '설문 작성 페이지',
                                       style: TextStyle(
                                           fontSize: 40,
                                           fontWeight: FontWeight.bold,
-                                          color: Colors.grey,
-                                      ),
+                                          color: titleColor),
                                     ),
                                     SizedBox(
                                       height: 5,
                                     ),
-                                    Text(' 1. 첫번째 칸은 큰 제목입니다.',
+                                    Text(
+                                      ' 1. 첫번째 칸은 큰 제목입니다.',
                                       style: TextStyle(
                                         fontSize: 25,
+                                        color: titleColor,
+                                      ),
+                                    ),
+                                    Text(
+                                        '  ex) 8월 한 달 동안 나의 학교생활 스스로 돌아보기 (이유 쓰기)'),
+                                    Text(
+                                      ' 2. 두번째 칸은 작은 제목입니다.',
+                                      style: TextStyle(
+                                        fontSize: 25,
+                                        color: titleColor,
+                                      ),
+                                    ),
+                                    Text('  ex) 공부를 열심히 했습니다. '),
+                                    Text(
+                                      ' 3. 세번째 칸은 답에 대한 예상 답안 입니다.',
+                                      style: TextStyle(
+                                        fontSize: 25,
+                                        color: titleColor,
+                                      ),
+                                    ),
+                                    Text(
+                                      '  ex) (수업 시간 바른 자세로 집중해서 공부하고, 스스로 숙제를 잘했습니다.)',
+                                    ),
+                                    SizedBox(
+                                      height: 20,
+                                    ),
+                                    Text(
+                                      ' 불러오기 - 작성했던 설문을 불러옵니다.',
+                                      style: TextStyle(
+                                        fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.grey,
                                       ),
                                     ),
-                                    Text('  ex) 8월 한 달 동안 나의 학교생활 스스로 돌아보기 (이유 쓰기)'),
-                                    Text(' 2. 두번째 칸은 작은 제목입니다.',
+                                    Text(
+                                      ' 제출하기 - 작성한 설문을 서버에 등록합니다. \n  (월 1개 등록되며 등록 할 때마다 새로 덮어 씌웁니다.)',
                                       style: TextStyle(
-                                        fontSize: 25,
+                                        fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.grey,
-                                      ),),
-                                    Text('  ex) 공부를 열심히 했습니다. '),
-                                    Text(' 3. 세번째 칸은 답에 대한 예상 답안 입니다.',
+                                      ),
+                                    ),
+                                    Text(
+                                      ' - 제출하기는 현재 월로 저장됩니다. \n (오늘이 11월이면 11월로 설문이 저장되어 해당 설문으로 진행됩니다.)',
                                       style: TextStyle(
-                                        fontSize: 25,
+                                        fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.grey,
-                                      ),),
-                                    Text('  ex) (수업 시간 바른 자세로 집중해서 공부하고, 스스로 숙제를 잘했습니다.)')
+                                      ),
+                                    ),
                                   ],
                                 ),
                               ),
@@ -85,7 +116,8 @@ class CreateQuestion extends StatelessWidget {
                                     controller: Get.find<CreateController>()
                                         .questionTitleTextEditingController,
                                     decoration: const InputDecoration(
-                                      hintText: "8월 한 달 동안 나의 학교생활 스스로 돌아보기(이유쓰기)",
+                                      hintText:
+                                          "8월 한 달 동안 나의 학교생활 스스로 돌아보기(이유쓰기)",
                                       labelText: "여기에 메인질문을 입력해주세요.",
                                       border: OutlineInputBorder(
                                         borderRadius: BorderRadius.all(
@@ -120,7 +152,7 @@ class CreateQuestion extends StatelessWidget {
                                         .questionHintTextEditingController,
                                     decoration: const InputDecoration(
                                       hintText:
-                                      "수업 시간 바른 자세로 집중해서 공부하고, 스스로 숙제를 잘했습니다.",
+                                          "수업 시간 바른 자세로 집중해서 공부하고, 스스로 숙제를 잘했습니다.",
                                       labelText: "여기에 예시를 입력해주세요.",
                                       border: OutlineInputBorder(
                                         borderRadius: BorderRadius.all(
@@ -142,6 +174,8 @@ class CreateQuestion extends StatelessWidget {
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
                                   ElevatedButton(
+                                    style: ElevatedButton.styleFrom(
+                                        backgroundColor: buttonBc),
                                     onPressed: () {
                                       Get.find<CreateController>().addQuiz(
                                           Get.find<CreateController>()
@@ -154,12 +188,8 @@ class CreateQuestion extends StatelessWidget {
                                               .questionHintTextEditingController
                                               .text);
                                     },
-                                    child: Text('추가',
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          color: Colors.white,
-                                        )
-                                    ),
+                                    child: const Text('추가',
+                                        style: TextStyle(fontSize: 15)),
                                   ),
                                 ],
                               ),
@@ -190,26 +220,34 @@ class CreateQuestion extends StatelessWidget {
                                   Get.find<CreateController>().itemCount.value,
                               itemBuilder: ((context, index) {
                                 return ListTile(
-                                  title: Text((index + 1).toString() +
-                                      '. ' +
-                                      Get.find<CreateController>()
-                                          .quizList
-                                          .value[index]
-                                          .questionTitle!),
-                                  subtitle: Text("Sub : " +
-                                      Get.find<CreateController>()
-                                          .quizList
-                                          .value[index]
-                                          .questionSub! +
-                                      "\nHint : " +
-                                      Get.find<CreateController>()
-                                          .quizList
-                                          .value[index]
-                                          .questionHint!),
+                                  title: Text(
+                                    (index + 1).toString() +
+                                        '. ' +
+                                        Get.find<CreateController>()
+                                            .quizList
+                                            .value[index]
+                                            .questionTitle!,
+                                    style: TextStyle(
+                                      color: titleColor,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  subtitle: Text(
+                                    "부 제목 : " +
+                                        Get.find<CreateController>()
+                                            .quizList
+                                            .value[index]
+                                            .questionSub! +
+                                        "\n예시 : " +
+                                        Get.find<CreateController>()
+                                            .quizList
+                                            .value[index]
+                                            .questionHint!,
+                                  ),
                                   trailing: GestureDetector(
                                     child: const Icon(
                                       Icons.delete,
-                                      color: Colors.red,
+                                      color: Color(0xfff3954f),
                                     ),
                                     onTap: () {
                                       Get.find<CreateController>()

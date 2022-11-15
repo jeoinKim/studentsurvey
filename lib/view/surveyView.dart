@@ -1,9 +1,6 @@
-import 'dart:convert';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:studentsurvey/model/QuestionModel.dart';
 import 'package:survey_kit/survey_kit.dart';
 import 'package:get/get.dart';
 import 'package:studentsurvey/controller/surveyViewController.dart';
@@ -32,10 +29,7 @@ class _SurveyViewState extends State<SurveyView> {
                 final task = snapshot.data!;
                 return SurveyKit(
                    onResult: (SurveyResult result) {
-                    print(result.finishReason);
-                    String jsonString = jsonEncode(result.toJson());
-                    //print(jsonString);
-
+                    Get.find<SurveyViewController>().submit(result);
                     Get.toNamed('/complete');
                   },
                   task: task,

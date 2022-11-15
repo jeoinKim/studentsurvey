@@ -1,7 +1,6 @@
 import 'package:get/get.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'dart:convert';
-import 'package:studentsurvey/model/QuestionModel.dart';
 import 'package:survey_kit/survey_kit.dart';
 import 'package:intl/intl.dart';
 
@@ -9,6 +8,7 @@ class SurveyViewController extends GetxController{
   static SurveyViewController get to => Get.find();
 
   CollectionReference<Map<String, dynamic>> product = FirebaseFirestore.instance.collection('question');
+  CollectionReference<Map<String, dynamic>> ans = FirebaseFirestore.instance.collection('answer');
   //DocumentReference product = FirebaseFirestore.instance.collection('question').doc('2210');
 
 
@@ -21,17 +21,23 @@ class SurveyViewController extends GetxController{
       temp = jsonEncode(doc.data())
     );
 
-    QuestionModel q = QuestionModel.fromJson(json.decode(temp));
+    //QuestionModel q = QuestionModel.fromJson(json.decode(temp));
     //String as = jsonEncode(q.toJson());
 
     //print(q.toJson());
     //print(jsonEncode(q.toJson()));
     return Task.fromJson(json.decode(temp));
   }
+
   String getToday() {
     DateTime now = DateTime.now();
     DateFormat formatter = DateFormat('yyMM');
     String strToday = formatter.format(now);
     return strToday;
+  }
+
+  submit(SurveyResult result) async {
+    String name = result.results[1].results[0].result;
+    await ans.doc(getToday()).collection('data').doc(name).set(result.toJson());
   }
 }

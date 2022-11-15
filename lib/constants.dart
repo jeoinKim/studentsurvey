@@ -2,6 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:studentsurvey/controller/createController.dart';
 import 'package:get/get.dart';
 
+var titleColor = Color(0xff0a5688);
+var buttonBc = Color(0xff85abc4);
+var iconColor = Color(0xfff3954f);
+var greenColor = Color(0xff6bc6a5);
+var yellowColor = Color(0xfff9d162);
+
 var defaultBackgroundColor = Colors.grey[300];
 var appBarColor = Colors.grey[900];
 var myAppBar = AppBar(
@@ -17,18 +23,26 @@ var myAppBar = AppBar(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ElevatedButton(
+            style: ElevatedButton.styleFrom(
+                backgroundColor: buttonBc),
             onPressed: () {
-
-              },
+              Get.toNamed('/admin-student');
+            },
             child: Text('학생별'),
           ),
           SizedBox(width: 20,),
           ElevatedButton(
-            onPressed: () {  },
+            style: ElevatedButton.styleFrom(
+                backgroundColor: buttonBc),
+            onPressed: () {
+              Get.toNamed('/admin-question');
+            },
             child: Text('문제별'),
           ),
           SizedBox(width: 20,),
           ElevatedButton(
+            style: ElevatedButton.styleFrom(
+                backgroundColor: buttonBc),
             onPressed: () {
               Get.toNamed('/create');
             },
@@ -53,6 +67,8 @@ var myCreateAppBar = AppBar(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ElevatedButton(
+            style: ElevatedButton.styleFrom(
+                backgroundColor: buttonBc),
             onPressed: () {
               CreateController.to.questionLoad();
             },
@@ -60,6 +76,8 @@ var myCreateAppBar = AppBar(
           ),
           SizedBox(width: 20,),
           ElevatedButton(
+            style: ElevatedButton.styleFrom(
+                backgroundColor: buttonBc),
             onPressed: () {
               CreateController.to.submit();
             },
@@ -67,6 +85,8 @@ var myCreateAppBar = AppBar(
           ),
           SizedBox(width: 20,),
           ElevatedButton(
+            style: ElevatedButton.styleFrom(
+                backgroundColor: buttonBc),
             onPressed: () {
               Get.back();
             },
