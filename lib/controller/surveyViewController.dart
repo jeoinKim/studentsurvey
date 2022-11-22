@@ -47,7 +47,6 @@ class SurveyViewController extends GetxController{
 
     await ans.doc(strToday).collection('data').get().then((value) => value.docs.forEach((element) {
       if(element.id == name){
-        print('이름이 같음');
         sameName = true;
       }
     }));
