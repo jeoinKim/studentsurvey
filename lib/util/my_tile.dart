@@ -5,9 +5,9 @@ import '../constants.dart';
 import '../controller/adminStudentController.dart';
 
 class MyTile extends StatelessWidget {
-  MyTile({Key? key, this.content}) : super(key: key);
+  MyTile({Key? key, this.content, required this.page}) : super(key: key);
   final String? content;
-  bool page = Get.arguments;  //학생별 true 문제별 false
+  final page;  //학생별 true 문제별 false
 
   @override
   Widget build(BuildContext context) {

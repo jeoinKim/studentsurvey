@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 import '../controller/adminStudentController.dart';
 
 class AdminStudentView extends StatelessWidget {
-  AdminStudentView({Key? key}) : super(key: key);
+  AdminStudentView({Key? key, required bool page}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +28,7 @@ class AdminStudentView extends StatelessWidget {
                   childAspectRatio: 2,
                 ),
                 itemBuilder: (context, index) {
-                  return MyBox(content: (index + 1).toString());
+                  return MyBox(content: (index + 1).toString(), page: true,);
                 },
               ),
             ),
@@ -49,7 +49,7 @@ class AdminStudentView extends StatelessWidget {
                               return MyTile(
                                   content: Get.find<AdminStudentController>()
                                       .names
-                                      .value[index]);
+                                      .value[index],page: true,);
                             },
                           )),
                     ),
@@ -61,7 +61,7 @@ class AdminStudentView extends StatelessWidget {
                               .answerItemCount
                               .value,
                           itemBuilder: (context, index) {
-                            return MonthAnswer(index: index);
+                            return MonthAnswer(index: index, page: true,);
                           },
                         ),
                       ),

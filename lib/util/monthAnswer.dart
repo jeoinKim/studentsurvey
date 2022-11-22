@@ -5,9 +5,9 @@ import 'package:studentsurvey/controller/adminQuestionController.dart';
 import '../controller/adminStudentController.dart';
 
 class MonthAnswer extends StatelessWidget {
-  MonthAnswer({Key? key, this.index}) : super(key: key);
+  MonthAnswer({Key? key, this.index, required this.page}) : super(key: key);
   final int? index;
-  bool page = Get.arguments; //학생별 true 문제별 false
+  final page; //학생별 true 문제별 false
 
   @override
   Widget build(BuildContext context) {

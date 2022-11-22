@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:studentsurvey/controller/adminQuestionController.dart';
 import 'package:studentsurvey/util/my_box.dart';
-import 'package:studentsurvey/util/my_tile.dart';
 import '../constants.dart';
 import 'package:get/get.dart';
 
@@ -33,7 +32,7 @@ class AdminQuestionView extends StatelessWidget {
                         childAspectRatio: 2,
                       ),
                       itemBuilder: (context, index) {
-                        return MyBox(content: (index + 1).toString());
+                        return MyBox(content: (index + 1).toString(), page: false,);
                       },
                     ),
                   ),
@@ -49,7 +48,7 @@ class AdminQuestionView extends StatelessWidget {
                               .value,
                           itemBuilder: (context, index) {
                             return MonthAnswer(
-                              index: index,
+                              index: index, page: false,
                             );
                           },
                         ),

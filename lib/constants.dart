@@ -26,7 +26,7 @@ var myAppBar = AppBar(
             style: ElevatedButton.styleFrom(
                 backgroundColor: buttonBc),
             onPressed: () {
-              Get.toNamed('/admin-student', arguments: true);
+              Get.toNamed('/admin-student');
             },
             child: Text('학생별'),
           ),
@@ -35,7 +35,7 @@ var myAppBar = AppBar(
             style: ElevatedButton.styleFrom(
                 backgroundColor: buttonBc),
             onPressed: () {
-              Get.toNamed('/admin-question', arguments: false);
+              Get.toNamed('/admin-question');
             },
             child: Text('문제별'),
           ),

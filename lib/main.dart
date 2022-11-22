@@ -38,8 +38,7 @@ class MyApp extends StatelessWidget {
             })),
         GetPage(
             name: "/admin-student",
-            page: () => AdminStudentView(),
-            arguments: true,
+            page: () => AdminStudentView(page: true),
             binding: BindingsBuilder(() {
               Get.put(AdminStudentController());
             })),

@@ -6,10 +6,10 @@ import 'package:studentsurvey/controller/adminStudentController.dart';
 import '../constants.dart';
 
 class MyBox extends StatelessWidget {
-  MyBox({super.key, this.content});
+  MyBox({super.key, this.content, required this.page});
 
   final String? content;
-  bool page = Get.arguments;  //학생별 true 문제별 false
+  final page;  //학생별 true 문제별 false
 
   @override
   Widget build(BuildContext context) {

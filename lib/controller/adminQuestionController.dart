@@ -21,7 +21,6 @@ class AdminQuestionController extends GetxController {
   var questionItemCount = 0.obs;
   Rx<List<QuizModel>> questionList = Rx<List<QuizModel>>([]);
 
-
   //오른쪽 부분
   Rx<String> questionTitle = ''.obs;
   Rx<String> questionSubTitle = ''.obs;
