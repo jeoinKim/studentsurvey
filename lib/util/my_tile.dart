@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:studentsurvey/controller/adminQuestionController.dart';
 import '../constants.dart';
 import '../controller/adminStudentController.dart';
 
 class MyTile extends StatelessWidget {
   MyTile({Key? key, this.content}) : super(key: key);
   final String? content;
+  bool page = Get.arguments;  //학생별 true 문제별 false
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +15,10 @@ class MyTile extends StatelessWidget {
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
         onTap: () {
-          Get.find<AdminStudentController>().nameClick(content!);
+          if(page) {
+            Get.find<AdminStudentController>().nameClick(content!);
+          }else{
+          }
         },
         child: Padding(
           padding: const EdgeInsets.fromLTRB(4, 0, 8, 4),

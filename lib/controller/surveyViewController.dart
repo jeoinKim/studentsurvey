@@ -37,7 +37,25 @@ class SurveyViewController extends GetxController{
   }
 
   submit(SurveyResult result) async {
+    bool sameName = false;
+
+    DateTime now = DateTime.now();
+    DateFormat formatter = DateFormat('yyMM');
+    String strToday = formatter.format(now);
+
     String name = result.results[1].results[0].result;
-    await ans.doc(getToday()).collection('data').doc(name).set(result.toJson());
+
+    await ans.doc(strToday).collection('data').get().then((value) => value.docs.forEach((element) {
+      if(element.id == name){
+        print('이름이 같음');
+        sameName = true;
+      }
+    }));
+
+    if(sameName){
+      return;
+    }else{
+      await ans.doc(getToday()).collection('data').doc(name).set(result.toJson());
+    }
   }
 }

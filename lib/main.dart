@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:studentsurvey/controller/adminQuestionController.dart';
 import 'package:studentsurvey/view/adminStudentView.dart';
 import 'package:studentsurvey/view/adminQuestionView.dart';
 import 'package:studentsurvey/view/createQuestion.dart';
@@ -26,9 +27,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      theme: ThemeData(
-
-      ),
+      theme: ThemeData(),
       initialRoute: "/",
       getPages: [
         GetPage(
@@ -40,10 +39,18 @@ class MyApp extends StatelessWidget {
         GetPage(
             name: "/admin-student",
             page: () => AdminStudentView(),
+            arguments: true,
             binding: BindingsBuilder(() {
               Get.put(AdminStudentController());
             })),
-        GetPage(name: "/admin-question", page: () => AdminQuestionView()),
+        GetPage(
+          name: "/admin-question",
+          page: () => AdminQuestionView(),
+          arguments: false,
+          binding: BindingsBuilder((){
+            Get.put(AdminQuestionController());
+          })
+        ),
         GetPage(name: "/complete", page: () => CompleteView()),
         GetPage(
             name: "/create",

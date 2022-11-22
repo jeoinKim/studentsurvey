@@ -67,7 +67,6 @@ class AdminStudentController extends GetxController{
 
     answerItemCount.value = answerList.value.length;
     //print(answerList.value[0].results[0].result);
-
   }
 
   questionLoad() async {

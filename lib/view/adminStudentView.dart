@@ -19,18 +19,17 @@ class AdminStudentView extends StatelessWidget {
         padding: const EdgeInsets.all(8.0),
         child: Column(
           children: [
-            Expanded(
-              child: AspectRatio(
-                aspectRatio: 12,
-                child: GridView.builder(
-                  itemCount: 12,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 12,
-                  ),
-                  itemBuilder: (context, index) {
-                    return MyBox(content: (index + 1).toString());
-                  },
+            AspectRatio(
+              aspectRatio: 19,
+              child: GridView.builder(
+                itemCount: 12,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 12,
+                  childAspectRatio: 2,
                 ),
+                itemBuilder: (context, index) {
+                  return MyBox(content: (index + 1).toString());
+                },
               ),
             ),
             // list of stuff

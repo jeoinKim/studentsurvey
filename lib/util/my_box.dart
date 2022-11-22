@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:studentsurvey/controller/adminQuestionController.dart';
 import 'package:studentsurvey/controller/adminStudentController.dart';
 
 import '../constants.dart';
 
 class MyBox extends StatelessWidget {
-  const MyBox({super.key, this.content});
+  MyBox({super.key, this.content});
 
   final String? content;
+  bool page = Get.arguments;  //학생별 true 문제별 false
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +17,11 @@ class MyBox extends StatelessWidget {
       cursor: SystemMouseCursors.click,
       child: GestureDetector(
         onTap: () {
-          Get.find<AdminStudentController>().monthClick(content!);
+          if (page){
+            Get.find<AdminStudentController>().monthClick(content!);
+          }else{
+            Get.find<AdminQuestionController>().monthClick(content!);
+          }
         },
         child: Padding(
           padding: const EdgeInsets.all(2),
@@ -27,7 +33,7 @@ class MyBox extends StatelessWidget {
             ),
               child: Text(content! + '월',
                 style: const TextStyle(
-                  fontSize: 25,
+                  fontSize: 20,
                   color: Colors.white
                 ),
               ),
