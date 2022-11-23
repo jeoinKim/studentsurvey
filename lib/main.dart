@@ -45,7 +45,6 @@ class MyApp extends StatelessWidget {
         GetPage(
           name: "/admin-question",
           page: () => AdminQuestionView(),
-          arguments: false,
           binding: BindingsBuilder((){
             Get.put(AdminQuestionController());
           })
