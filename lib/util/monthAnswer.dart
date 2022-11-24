@@ -17,14 +17,12 @@ class MonthAnswer extends StatelessWidget {
         onTap: () {
           if (!page) {
             Get.find<AdminQuestionController>().questionTitle.value =
-                Get.find<AdminQuestionController>()
+                '${Get.find<AdminQuestionController>()
                     .questionList
                     .value[index!]
-                    .questionTitle
-                    .toString() + ' - ';
+                    .questionTitle} - ';
             Get.find<AdminQuestionController>().questionSubTitle.value =
                 Get.find<AdminQuestionController>().questionList.value[index!].questionSub.toString();
-
             Get.find<AdminQuestionController>().questionClick(index!);
           }
         },
@@ -84,7 +82,7 @@ class MonthAnswer extends StatelessWidget {
                           ),
                           Text(
                             page
-                                ? '${Get.find<AdminStudentController>().writeDate(Get.find<AdminStudentController>().answerList.value[index!].results[0].endDate.toString())}     '
+                                ? '${Get.find<AdminStudentController>().writeDate(Get.find<AdminStudentController>().answerList.value[index!]['time'])}     '
                                 : '',
                             style: const TextStyle(
                                 fontSize: 13, color: Colors.grey),
@@ -113,8 +111,7 @@ class MonthAnswer extends StatelessWidget {
                                       Get.find<AdminStudentController>()
                                           .answerList
                                           .value[index!]
-                                          .results[0]
-                                          .result,
+                                          ['answer'],
                                   style:
                                       TextStyle(fontSize: 18, color: buttonBc),
                                 )

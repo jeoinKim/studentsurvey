@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:survey_kit/survey_kit.dart';
+import 'package:studentsurvey/model/StepResultsModel.dart';
 
 import '../model/QuestionModel.dart';
 import '../model/quizModel.dart';
@@ -26,10 +26,10 @@ class AdminQuestionController extends GetxController {
   Rx<String> questionSubTitle = ''.obs;
 
   var nameAnswerListCount = 0.obs;
-  Rx<List<RxMap<String, dynamic>>> nameAnswerList = Rx<List<RxMap<String, dynamic>>>([]);
+  Rx<List<RxMap<String, dynamic>>> nameAnswerList =
+      Rx<List<RxMap<String, dynamic>>>([]);
 
   var itemSize = 0.obs;
-
 
   monthClick(String content) async {
     if (content.length == 1) {
@@ -38,7 +38,7 @@ class AdminQuestionController extends GetxController {
       selectedMonth.value = content;
     }
     questionTitle.value = '';
-    questionSubTitle.value =  '';
+    questionSubTitle.value = '';
     questionList.value.clear();
     nameAnswerList.value.clear();
     nameAnswerListCount.value = nameAnswerList.value.length;
@@ -60,25 +60,26 @@ class AdminQuestionController extends GetxController {
     nameAnswerList.value.clear();
     nameAnswerListCount.value = nameAnswerList.value.length;
     //답 개수만큼 답변 리스트에 저장
-    for(var i = 0 ; i < itemSize.value; i++ ) {
-      answer = '';
-      await ans
-          .doc(getToday().substring(0, 2) + selectedMonth.string)
-          .collection('data')
-          .get()
-          .then((value) =>
-          answer = jsonEncode(value.docs[i].data())
-      );
-      //answers.add(answer);
-      List<StepResult> answerJson = SurveyResult.fromJson(json.decode(answer)).results;
-      nameAnswerList.value.add(RxMap({
-        'name' : answerJson[1].results[0].result,
-        'answer': answerJson[index+2].results[0].result,
-        'time' : answerJson[index+2].results[0].endDate}));
-    }
-    nameAnswerList.value.add(RxMap({'name':'','answer':'','time':''}));
-    nameAnswerListCount.value = nameAnswerList.value.length;
 
+    await ans
+        .doc(getToday().substring(0, 2) + selectedMonth.string)
+        .collection('data')
+        .get()
+        .then((value) => value.docs.forEach((element) {
+      answer = jsonEncode(element.data());
+
+      StepResultsModel answerJson =
+          StepResultsModel.fromJson(jsonDecode(answer));
+
+      nameAnswerList.value.add(RxMap({
+        'name': answerJson.resultsModel![1].results![0].result,
+        'answer': answerJson.resultsModel![index + 2].results![0].result,
+        'time': answerJson.resultsModel![index + 2].results![0].endDate
+      }));
+    }));
+
+    nameAnswerList.value.add(RxMap({'name': '', 'answer': '', 'time': ''}));
+    nameAnswerListCount.value = nameAnswerList.value.length;
   }
 
   questionLoad() async {

@@ -5,7 +5,7 @@ import 'package:studentsurvey/controller/adminQuestionController.dart';
 import '../constants.dart';
 
 class AdminQuestionBox extends StatelessWidget {
-  AdminQuestionBox({Key? key, this.index}) : super(key: key);
+  const AdminQuestionBox({Key? key, this.index}) : super(key: key);
   final int? index;
 
   @override

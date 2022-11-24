@@ -30,7 +30,7 @@ var myAppBar = AppBar(
             },
             child: Text('학생별'),
           ),
-          SizedBox(width: 20,),
+          const SizedBox(width: 20,),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
                 backgroundColor: buttonBc),
@@ -39,7 +39,7 @@ var myAppBar = AppBar(
             },
             child: Text('문제별'),
           ),
-          SizedBox(width: 20,),
+          const SizedBox(width: 20,),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
                 backgroundColor: buttonBc),
