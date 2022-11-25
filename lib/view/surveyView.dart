@@ -30,7 +30,6 @@ class _SurveyViewState extends State<SurveyView> {
                 return SurveyKit(
                    onResult: (SurveyResult result) {
                     Get.find<SurveyViewController>().submit(result);
-                    Get.toNamed('/complete');
                   },
                   task: task,
                   showProgress: true,

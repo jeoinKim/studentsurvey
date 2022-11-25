@@ -52,9 +52,11 @@ class SurveyViewController extends GetxController{
     }));
 
     if(sameName){
+      Get.toNamed('/complete', arguments: false);
       return;
     }else{
       await ans.doc(getToday()).collection('data').doc(name).set(result.toJson());
+      Get.toNamed('/complete', arguments: true);
     }
   }
 }
