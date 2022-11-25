@@ -28,6 +28,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       theme: ThemeData(),
+      title: '빵쌤의 홈페이지',
       initialRoute: "/",
       getPages: [
         GetPage(

@@ -1,11 +1,11 @@
 {
-    "name": "studentsurvey",
-    "short_name": "studentsurvey",
+    "name": "빵쌤의 홈페이지",
+    "short_name": "빵쌤",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "StudentSurvey",
+    "description": "빵쌤의 학생 조사 사이트",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
